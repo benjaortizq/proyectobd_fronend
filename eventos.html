@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="tarjeta ancha">
+    <nav><a href="inicio.html">← Inicio</a></nav>
+    <h1>Eventos</h1>
+
+    <form id="form-filtros" class="fila-campos">
+      <div>
+        <label for="f-tipo">Tipo de actividad</label>
+        <select id="f-tipo" name="tipo">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-desde">Desde</label>
+        <input id="f-desde" name="desde" type="date">
+      </div>
+      <div>
+        <label for="f-hasta">Hasta</label>
+        <input id="f-hasta" name="hasta" type="date">
+      </div>
+      <div>
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+
+    <p id="mensaje-error" class="error" role="alert"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th><th>Tipo</th><th>Fecha</th><th>Horario</th>
+          <th>Ubicación</th><th>Inscritos</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="eventos"></tbody>
+    </table>
+
+    <h2>Mis inscripciones</h2>
+    <table>
+      <thead>
+        <tr><th>Evento</th><th>Fecha</th><th>Dorsal</th><th>Tiempo</th><th>Posición</th><th></th></tr>
+      </thead>
+      <tbody id="inscripciones"></tbody>
+    </table>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/eventos.js"></script>
+</body>
+</html>

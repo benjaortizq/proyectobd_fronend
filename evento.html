@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evento</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="tarjeta ancha">
+    <nav><a href="eventos.html">← Eventos</a></nav>
+    <h1 id="nombre">...</h1>
+
+    <p class="dato"><strong>Tipo de actividad:</strong> <span id="tipo"></span></p>
+    <p class="dato"><strong>Fecha:</strong> <span id="fecha"></span></p>
+    <p class="dato"><strong>Horario:</strong> <span id="horario"></span></p>
+    <p class="dato"><strong>Ubicación:</strong> <span id="ubicacion"></span></p>
+    <p class="dato"><strong>Inscritos:</strong> <span id="cantidad"></span></p>
+
+    <!-- si no estoy inscrito -->
+    <section id="inscribirse" hidden>
+      <h2>Inscribirme</h2>
+      <form id="form-inscribirse">
+        <label for="dorsal">Número de dorsal</label>
+        <input id="dorsal" name="dorsal" type="number" step="1" min="1" required>
+        <button type="submit">Inscribirme</button>
+      </form>
+    </section>
+
+    <!-- si ya estoy inscrito -->
+    <section id="mi-inscripcion" hidden>
+      <h2>Mi inscripción</h2>
+      <p class="dato"><strong>Dorsal:</strong> <span id="mi-dorsal"></span></p>
+      <form id="form-resultado">
+        <div class="fila-campos">
+          <div>
+            <label for="tiempo">Tiempo (HH:MM:SS)</label>
+            <input id="tiempo" name="tiempo" placeholder="01:45:30" pattern="\d{1,3}:\d{2}:\d{2}">
+          </div>
+          <div>
+            <label for="posicion">Posición</label>
+            <input id="posicion" name="posicion" type="number" step="1" min="1">
+          </div>
+        </div>
+        <div class="botones">
+          <button type="submit">Guardar resultado</button>
+          <button id="desinscribirme" type="button" class="peligro">Desinscribirme</button>
+        </div>
+      </form>
+    </section>
+
+    <p id="mensaje-error" class="error separado" role="alert"></p>
+
+    <h2>Inscritos</h2>
+    <label for="orden">Ordenar por</label>
+    <select id="orden">
+      <option value="">Dorsal</option>
+      <option value="posicion">Posición (resultados)</option>
+    </select>
+
+    <table>
+      <thead>
+        <tr><th>Dorsal</th><th>Nombre</th><th>Tiempo</th><th>Posición</th></tr>
+      </thead>
+      <tbody id="inscritos"></tbody>
+    </table>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/evento.js"></script>
+</body>
+</html>

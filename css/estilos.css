@@ -32,7 +32,9 @@ label {
   font-weight: 600;
 }
 
-input {
+input,
+select,
+textarea {
   width: 100%;
   margin-bottom: 1rem;
   padding: 0.6rem 0.7rem;
@@ -41,7 +43,9 @@ input {
   border-radius: 6px;
 }
 
-input:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: 2px solid #1e6091;
   border-color: transparent;
 }
@@ -76,4 +80,176 @@ button:disabled {
 
 .dato {
   margin: 0.4rem 0;
+}
+
+/* ---------- lo que usan las demas paginas ---------- */
+
+/* paginas con tablas */
+.tarjeta.ancha {
+  width: min(960px, 95vw);
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+nav {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: #1e6091;
+}
+
+h2 {
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.15rem;
+  color: #1e6091;
+}
+
+textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+/* casilla con su texto al lado */
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* varios campos en una misma fila (si no caben se pasan abajo) */
+.fila-campos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 0.8rem;
+}
+
+.fila-campos > div {
+  flex: 1 1 150px;
+}
+
+.fila-campos button {
+  margin-bottom: 1rem;
+}
+
+.botones {
+  display: flex;
+  gap: 0.8rem;
+}
+
+button.secundario {
+  background: #6c757d;
+}
+
+button.secundario:hover {
+  background: #5a6268;
+}
+
+button.peligro {
+  background: #c0392b;
+}
+
+button.peligro:hover {
+  background: #a93226;
+}
+
+/* boton chiquito dentro de las tablas */
+button.chico {
+  width: auto;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.separado {
+  margin-top: 1.5rem;
+}
+
+/* enlace con forma de boton */
+a.boton {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: #1e6091;
+  border-radius: 6px;
+}
+
+a.boton:hover {
+  background: #184e77;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #eef4f8;
+}
+
+td.vacio {
+  color: #777;
+  text-align: center;
+}
+
+.ok {
+  margin: 0 0 0.8rem;
+  font-size: 0.9rem;
+  color: #1e7e34;
+}
+
+.ok:empty {
+  display: none;
+}
+
+.pie {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* menu de la pagina de inicio */
+.menu {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.6rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #1e6091;
+  border-radius: 6px;
+}
+
+.menu a:hover {
+  background: #eef4f8;
+}
+
+progress {
+  width: 100%;
+  height: 1.2rem;
 }

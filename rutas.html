@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="tarjeta ancha">
+    <nav><a href="inicio.html">← Inicio</a></nav>
+    <h1>Rutas</h1>
+
+    <form id="form-filtros" class="fila-campos">
+      <div>
+        <label for="f-superficie">Superficie</label>
+        <select id="f-superficie" name="superficie">
+          <option value="">Todas</option>
+          <option>asfalto</option>
+          <option>tierra</option>
+          <option>pista</option>
+          <option>arena</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-ubicacion">Ubicación</label>
+        <input id="f-ubicacion" name="ubicacion" placeholder="ej. Cartago">
+      </div>
+      <div>
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+
+    <p id="mensaje-error" class="error" role="alert"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th><th>Ubicación</th><th>Superficie</th><th>Distancia (km)</th>
+          <th>Desnivel (m)</th><th>Calificación</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="rutas"></tbody>
+    </table>
+
+    <h2>Agregar una ruta</h2>
+    <form id="form-ruta">
+      <div class="fila-campos">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" maxlength="100" required>
+        </div>
+        <div>
+          <label for="ubicacion">Ubicación</label>
+          <input id="ubicacion" name="ubicacion" maxlength="100" required>
+        </div>
+      </div>
+      <div class="fila-campos">
+        <div>
+          <label for="superficie">Superficie</label>
+          <select id="superficie" name="superficie" required>
+            <option>asfalto</option>
+            <option>tierra</option>
+            <option>pista</option>
+            <option>arena</option>
+          </select>
+        </div>
+        <div>
+          <label for="distancia">Distancia (km)</label>
+          <input id="distancia" name="distancia" type="number" step="0.01" min="0.01" required>
+        </div>
+        <div>
+          <label for="desnivel">Desnivel en m (opcional)</label>
+          <input id="desnivel" name="desnivel" type="number" step="1" min="0">
+        </div>
+      </div>
+
+      <p id="error-ruta" class="error" role="alert"></p>
+
+      <button type="submit">Agregar ruta</button>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/rutas.js"></script>
+</body>
+</html>

@@ -18,6 +18,17 @@ function borrarSesion() {
   localStorage.removeItem(CLAVE_SESION);
 }
 
+// las paginas que piden login la llaman de primero.
+// si no hay sesion manda al login y corta el resto del script de la pagina
+function exigirSesion() {
+  const sesion = leerSesion();
+  if (!sesion) {
+    location.replace("index.html");
+    throw new Error("Hay que iniciar sesión");
+  }
+  return sesion;
+}
+
 // hace una peticion a la API y devuelve el JSON de la respuesta.
 // - si hay sesion manda el header  Authorization: Bearer <token>
 // - si la API responde con error, tira un Error con el mensaje del backend (campo "detail")
@@ -44,6 +55,12 @@ async function pedir(ruta, { method = "GET", body } = {}) {
   }
 
   if (!respuesta.ok) {
+    // 401 teniendo sesion = el token ya no sirve (ej. se reinicio el backend): de vuelta al login
+    if (respuesta.status === 401 && sesion) {
+      borrarSesion();
+      location.replace("index.html");
+    }
+
     let mensaje = "Error " + respuesta.status;
     try {
       const problema = await respuesta.json();

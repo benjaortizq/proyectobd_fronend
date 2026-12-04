@@ -17,10 +17,7 @@ form.addEventListener("submit", async (evento) => {
     // POST /api/auth/login  ->  { token, usuario }
     const sesion = await pedir("/auth/login", {
       method: "POST",
-      body: {
-        correo: form.correo.value.trim(),
-        contrasena: form.contrasena.value,
-      },
+      body: { correo: form.correo.value.trim() },
     });
     guardarSesion(sesion.token, sesion.usuario);
     location.href = "inicio.html";

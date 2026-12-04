@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrarse</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="tarjeta">
+    <h1>Registrarse</h1>
+
+    <form id="form-registro">
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" autocomplete="name" maxlength="100" required>
+
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" maxlength="100" required>
+
+      <label for="nacimiento">Fecha de nacimiento</label>
+      <input id="nacimiento" name="nacimiento" type="date" required>
+
+      <p id="mensaje-error" class="error" role="alert"></p>
+
+      <button type="submit">Crear cuenta</button>
+    </form>
+
+    <p class="pie">¿Ya tiene cuenta? <a href="index.html">Iniciar sesión</a></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
